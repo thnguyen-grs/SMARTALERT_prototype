@@ -78,7 +78,7 @@ table tbody tr:last-child td{border-bottom:none;}
     <h1>Smart Alert</h1>
     <p>Flood Risk &amp; Water Depth Assessment — East Africa Refugee Settlements</p>
     <div class="subtitle">Results generated using GloFAS forecasts starting 2026-12-06</div>
-    <div class="timestamp">Dashboard generated on 2026-12-08 08:06:18</div>
+    <div class="timestamp">Dashboard generated on 2026-12-08 08:17:37</div>
   </div>
   <div class="content">
 
@@ -291,7 +291,10 @@ const escHtml = s => String(s ?? '').replace(/[&<>"']/g,
 
 // Minimum zoom at which labels show when no site is selected.
 // 0 = always visible. Raise (e.g. 9) if the national view becomes too crowded.
-const LABEL_MIN_ZOOM = 0;
+const LABEL_MIN_ZOOM = 9;
+
+// Initial and reset view: East Africa (south, west), (north, east)
+const EA_BOUNDS = [[-12, 21], [18, 52]];
 
 // ── Styling ───────────────────────────────────────────────────────────────
 function riskColor(lvl) {
@@ -413,7 +416,7 @@ function applyFilters() {
     if (site || iso) {
         zoomToFeatures(filtered);
     } else {
-        map.setView([CENTER_LAT, CENTER_LON], ZOOM_LEVEL);
+        map.fitBounds(EA_BOUNDS);
         zoomInd.style.display = 'none';
     }
 
@@ -482,10 +485,7 @@ function initializeMap() {
     map.on('zoomend', updateLabelVisibility);
     addGeoJsonLayer(allFeatures);
     updateLabelVisibility();
-    if (geoJsonLayer) {
-        const b = geoJsonLayer.getBounds();
-        if (b.isValid()) map.fitBounds(b, { padding: [30, 30] });
-    }
+    map.fitBounds(EA_BOUNDS);
 }
 
 initializeMap();
